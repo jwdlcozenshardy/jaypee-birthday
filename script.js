@@ -11,76 +11,219 @@
   audio.loop = true;
   let audioStarted = false;
 
-  function initLoadingAnimation() {
-    const loader = document.querySelector("#page-loader");
-    const hideLoader = () => {
-      loader.classList.add("is-hidden");
-      window.setTimeout(() => loader.remove(), 600);
-    };
-    if (window.gsap && !reducedMotion) {
-      window.gsap.timeline({ onComplete: hideLoader })
-        .to(".loader-heart", { scale: 1.16, duration: 0.28, ease: "power1.inOut", yoyo: true, repeat: 1 })
-        .to(loader, { opacity: 0, duration: 0.35, ease: "power2.out" });
-      return;
-    }
-    window.setTimeout(hideLoader, reducedMotion ? 250 : 700);
-  }
+function initLoadingAnimation() {
+  const loader = document.querySelector("#page-loader");
 
-  function initHeroAnimation() {
-    if (!window.gsap || !window.ScrollTrigger) return;
-    const gsap = window.gsap;
-    gsap.registerPlugin(window.ScrollTrigger);
+  const hideLoader = () => {
+    loader.classList.add("is-hidden");
 
-    const heading = document.querySelector("#hero-title");
-    const text = heading.dataset.reveal;
-    heading.setAttribute("aria-label", text);
-    heading.innerHTML = `${text.split(/\s+/).map((word) => `<span class="hero-word">${[...word].map((letter) => `<span class="hero-letter" aria-hidden="true">${letter}</span>`).join("")}</span>`).join(" ")} <span class="heart-accent" aria-hidden="true">♥</span>`;
+    window.setTimeout(() => {
+      loader.remove();
+    }, 600);
+  };
 
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
-      timeline.from(".hero-letter", { y: 38, opacity: 0, rotateX: -45, stagger: 0.045, duration: 0.75 })
-        .from(".hero-subtitle", { y: 18, opacity: 0, duration: 0.65 }, "-=0.25")
-        .from(".hero-button", { scale: 0.86, opacity: 0, duration: 0.55 }, "-=0.25")
-        .from(".hero .eyebrow, .hero-bottom-note", { opacity: 0, duration: 0.6 }, "-=0.45");
-
-      gsap.to(".hero-orbit span", {
-        x: "random(-16, 16)",
-        y: "random(-22, 22)",
-        rotation: "random(-20, 20)",
-        scale: "random(0.88, 1.16)",
-        duration: "random(2.4, 3.8)",
-        ease: "sine.inOut",
+  if (window.gsap && !reducedMotion) {
+    window.gsap.timeline({ onComplete: hideLoader })
+      .to(".loader-heart", {
+        scale: 1.16,
+        duration: 0.28,
+        ease: "power1.inOut",
         yoyo: true,
-        repeat: -1,
-        stagger: 0.18
-      });
-      gsap.to(".hero-glow-one", { x: 30, y: -24, scale: 1.22, duration: 3.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
-      gsap.to(".hero-glow-two", { x: -26, y: 22, scale: 1.16, duration: 4.5, ease: "sine.inOut", yoyo: true, repeat: -1 });
-      gsap.to(".hero-outline-one", { rotation: 360, duration: 26, ease: "none", repeat: -1 });
-      gsap.to(".hero-outline-two", { rotation: -360, duration: 32, ease: "none", repeat: -1 });
-      gsap.to(".hero-outline-one", { x: 24, y: -18, duration: 4.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
-      gsap.to(".hero-outline-two", { x: -20, y: 16, duration: 4.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
-      gsap.to(".hero-outline-three", { rotation: -360, x: 12, y: -10, duration: 29, ease: "none", yoyo: true, repeat: -1 });
-      gsap.to(".hero-outline-four", { rotation: 360, x: -12, y: 10, duration: 33, ease: "none", yoyo: true, repeat: -1 });
+        repeat: 1
+      })
+      .to(loader, {
+        opacity: 0,
+        duration: 0.35,
+        ease: "power2.out"
+      }, "+=3");
 
-      const desktop = gsap.matchMedia();
-      desktop.add("(min-width: 761px) and (hover: hover)", () => {
-        const onMove = (event) => {
-          const x = (event.clientX / window.innerWidth - 0.5) * 2;
-          const y = (event.clientY / window.innerHeight - 0.5) * 2;
-          gsap.to(".hero-orbit", { x: x * 16, y: y * 16, duration: 0.8, ease: "power2.out", overwrite: "auto" });
-        };
-        window.addEventListener("pointermove", onMove, { passive: true });
-        return () => {
-          window.removeEventListener("pointermove", onMove);
-          gsap.set(".hero-orbit", { clearProps: "transform" });
-        };
-      });
-
-      return () => desktop.revert();
-    });
+    return;
   }
+
+  window.setTimeout(hideLoader, reducedMotion ? 250 : 700);
+}
+
+
+function initHeroAnimation() {
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  const gsap = window.gsap;
+  gsap.registerPlugin(window.ScrollTrigger);
+
+  const heading = document.querySelector("#hero-title");
+  const text = heading.dataset.reveal;
+
+  heading.setAttribute("aria-label", text);
+  heading.innerHTML = `${text.split(/\s+/).map((word) => `<span class="hero-word">${[...word].map((letter) => `<span class="hero-letter" aria-hidden="true">${letter}</span>`).join("")}</span>`).join(" ")} <span class="heart-accent" aria-hidden="true">♥</span>`;
+
+  const media = gsap.matchMedia();
+
+  media.add("(prefers-reduced-motion: no-preference)", () => {
+
+    // Hide before animation starts
+    gsap.set([
+      ".hero-letter",
+      ".hero-subtitle",
+      ".hero-button",
+      ".hero .eyebrow",
+      ".hero-bottom-note"
+    ], {
+      opacity: 0
+    });
+
+
+    // Wait until loader fade is done
+const timeline = gsap.timeline({
+  delay: 3.95,
+  defaults: {
+    ease: "power3.out"
+  }
+});
+
+timeline
+  .to(".hero .eyebrow", {
+    opacity: 1,
+    duration: 0.6
+  })
+  .to(".hero-letter", {
+    y: 0,
+    opacity: 1,
+    rotateX: 0,
+    stagger: 0.045,
+    duration: 0.75
+  }, "-=0.15")
+  .to(".hero-subtitle", {
+    y: 0,
+    opacity: 1,
+    duration: 0.65
+  }, "-=0.2")
+  .to(".hero-button", {
+    scale: 1,
+    opacity: 1,
+    duration: 0.65
+  }, "-=0.15")
+  .to(".hero-bottom-note", {
+    opacity: 1,
+    duration: 0.66
+  }, "-=0.1");
+
+
+    gsap.to(".hero-orbit span", {
+      x: "random(-16, 16)",
+      y: "random(-22, 22)",
+      rotation: "random(-20, 20)",
+      scale: "random(0.88, 1.16)",
+      duration: "random(2.4, 3.8)",
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1,
+      stagger: 0.18
+    });
+
+
+    gsap.to(".hero-glow-one", {
+      x: 30,
+      y: -24,
+      scale: 1.22,
+      duration: 3.8,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1
+    });
+
+    gsap.to(".hero-glow-two", {
+      x: -26,
+      y: 22,
+      scale: 1.16,
+      duration: 4.5,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1
+    });
+
+
+    gsap.to(".hero-outline-one", {
+      rotation: 360,
+      duration: 26,
+      ease: "none",
+      repeat: -1
+    });
+
+    gsap.to(".hero-outline-two", {
+      rotation: -360,
+      duration: 32,
+      ease: "none",
+      repeat: -1
+    });
+
+    gsap.to(".hero-outline-one", {
+      x: 24,
+      y: -18,
+      duration: 4.2,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1
+    });
+
+    gsap.to(".hero-outline-two", {
+      x: -20,
+      y: 16,
+      duration: 4.8,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1
+    });
+
+
+    gsap.to(".hero-outline-three", {
+      rotation: -360,
+      x: 12,
+      y: -10,
+      duration: 29,
+      ease: "none",
+      yoyo: true,
+      repeat: -1
+    });
+
+    gsap.to(".hero-outline-four", {
+      rotation: 360,
+      x: -12,
+      y: 10,
+      duration: 33,
+      ease: "none",
+      yoyo: true,
+      repeat: -1
+    });
+
+
+    const desktop = gsap.matchMedia();
+
+    desktop.add("(min-width: 761px) && (hover: hover)", () => {
+      const onMove = (event) => {
+        const x = (event.clientX / window.innerWidth - 0.5) * 2;
+        const y = (event.clientY / window.innerHeight - 0.5) * 2;
+
+        gsap.to(".hero-orbit", {
+          x: x * 16,
+          y: y * 16,
+          duration: 0.8,
+          ease: "power2.out",
+          overwrite: "auto"
+        });
+      };
+
+      window.addEventListener("pointermove", onMove, { passive: true });
+
+      return () => {
+        window.removeEventListener("pointermove", onMove);
+        gsap.set(".hero-orbit", { clearProps: "transform" });
+      };
+    });
+
+    return () => desktop.revert();
+
+  });
+}
 
   function initScrollAnimations() {
     if (!window.gsap || !window.ScrollTrigger || reducedMotion) return;
