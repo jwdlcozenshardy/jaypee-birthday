@@ -24,18 +24,27 @@ function initLoadingAnimation() {
 
   if (window.gsap && !reducedMotion) {
     window.gsap.timeline({ onComplete: hideLoader })
-      .to(".loader-heart", {
-        scale: 1.16,
-        duration: 0.28,
-        ease: "power1.inOut",
-        yoyo: true,
-        repeat: 1
-      })
-      .to(loader, {
-        opacity: 0,
-        duration: 0.35,
-        ease: "power2.out"
-      }, "+=3");
+.to(".loader-heart", {
+  scale: 1.22,
+  duration: 0.12,
+  ease: "power2.out"
+})
+.to(".loader-heart", {
+  scale: 1,
+  duration: 0.12,
+  ease: "power2.in"
+})
+.to(".loader-heart", {
+  scale: 1.12,
+  duration: 0.12,
+  ease: "power2.out"
+})
+.to(".loader-heart", {
+  scale: 1,
+  duration: 0.45,
+  ease: "power2.inOut"
+})
+.repeat(2);
 
     return;
   }
