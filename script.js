@@ -24,27 +24,27 @@ function initLoadingAnimation() {
 
   if (window.gsap && !reducedMotion) {
     window.gsap.timeline({ onComplete: hideLoader })
-.to(".loader-heart", {
-  scale: 1.22,
-  duration: 0.12,
-  ease: "power2.out"
-})
-.to(".loader-heart", {
-  scale: 1,
-  duration: 0.12,
-  ease: "power2.in"
-})
-.to(".loader-heart", {
-  scale: 1.12,
-  duration: 0.12,
-  ease: "power2.out"
-})
-.to(".loader-heart", {
-  scale: 1,
-  duration: 0.45,
-  ease: "power2.inOut"
-})
-.repeat(2);
+    .to(".loader-heart", {
+      scale: 1.22,
+      duration: 0.12,
+      ease: "power2.out"
+    })
+    .to(".loader-heart", {
+      scale: 1,
+      duration: 0.12,
+      ease: "power2.in"
+    })
+    .to(".loader-heart", {
+      scale: 1.12,
+      duration: 0.12,
+      ease: "power2.out"
+    })
+    .to(".loader-heart", {
+      scale: 1,
+      duration: 0.45,
+      ease: "power2.inOut"
+    })
+    .repeat(2);
 
     return;
   }
@@ -72,6 +72,7 @@ function initHeroAnimation() {
     // Hide before animation starts
     gsap.set([
       ".hero-letter",
+      ".heart-accent",
       ".hero-subtitle",
       ".hero-button",
       ".hero .eyebrow",
@@ -101,6 +102,12 @@ timeline
     stagger: 0.045,
     duration: 0.75
   }, "-=0.15")
+.to(".heart-accent", {
+    scale: 1,
+    opacity: 1,
+    duration: 0.5,
+    ease: "back.out(1.7)"
+    }, "-=0.3")
   .to(".hero-subtitle", {
     y: 0,
     opacity: 1,
